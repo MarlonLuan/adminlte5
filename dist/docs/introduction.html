@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>AdminLTE 5 | Installation</title>
+
+    <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
+    <script>
+      (() => {
+        'use strict';
+        const root = document.documentElement;
+
+        // Applications with their own theming opt out of AdminLTE's color mode
+        // entirely, here as well as in the bundle.
+        if (root.getAttribute('data-lte-color-mode') === 'off') {
+          return;
+        }
+
+        const STORAGE_KEY = 'lte-theme';
+        let stored = null;
+        try {
+          stored = localStorage.getItem(STORAGE_KEY);
+        } catch {
+          // localStorage may be unavailable (private mode, sandboxed iframe).
+        }
+        // Mirror the precedence in color-mode.ts: the visitor's stored choice
+        // wins, then a theme this page declared itself, then the OS preference.
+        const authored = root.getAttribute('data-bs-theme');
+        let resolved = 'light';
+        if (stored === 'dark' || stored === 'light') {
+          resolved = stored;
+        } else if (authored === 'dark' || authored === 'light') {
+          resolved = authored;
+        } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
+          resolved = 'dark';
+        }
+        root.setAttribute('data-bs-theme', resolved);
+        root.style.colorScheme = resolved;
+        // Flag values computed here, so the bundle does not mistake them for a
+        // theme the page declared and stop following the OS preference.
+        if (resolved !== authored) {
+          root.setAttribute('data-lte-theme-resolved', '');
+        }
+      })();
+    </script>
+    <!--end::Theme Init-->
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="AdminLTE 5 | Installation" />
+    <meta name="author" content="ColorlibHQ" />
+    <meta
+      name="description"
+      content="AdminLTE is a free Bootstrap 6 admin dashboard template, built with vanilla JS and designed with accessibility in mind."
+    />
+    <meta
+      name="keywords"
+      content="bootstrap 6, bootstrap, bootstrap 6 admin dashboard, bootstrap 6 dashboard, bootstrap 6 admin template, vanilla js admin template, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel"
+    />
+    <!--end::Primary Meta Tags-->
+
+    <!--begin::Accessibility Features-->
+    <!-- Skip links will be dynamically added by accessibility.js -->
+    <meta name="supported-color-schemes" content="light dark" />
+    <link rel="preload" href="../css/adminlte.css" as="style" />
+    <!--end::Accessibility Features-->
+
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
+      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!--end::Fonts-->
+
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="../css/adminlte.css" />
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <!--email_off-->
+
+    <style>
+      .lte-docs {
+        max-width: none;
+        padding: var(--bs-spacer-7);
+        margin-inline: 0;
+      }
+      .lte-docs > :where(p, ul, ol, dl, h2, h3, h4, blockquote, .callout) {
+        max-width: 48rem;
+      }
+      .lte-docs :where(h2, h3, h4):not([class]) {
+        font-weight: var(--bs-font-weight-semibold);
+        letter-spacing: -0.01em;
+      }
+      .lte-docs :where(h2):not([class]) {
+        font-size: 1.25rem;
+      }
+      .lte-docs :where(h3):not([class]) {
+        font-size: 1.0625rem;
+      }
+      .lte-docs :where(h4):not([class]) {
+        font-size: var(--bs-font-size-md);
+      }
+      .lte-docs :where(:not(pre) > code) {
+        color: var(--bs-fg-body);
+        background-color: var(--bs-bg-2);
+        border-radius: var(--bs-radius-3);
+        padding: 0.125em 0.375em;
+      }
+      .lte-docs :where(pre) {
+        padding: var(--bs-spacer-5);
+        font-size: var(--bs-font-size-sm);
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-radius: var(--bs-radius-5);
+        line-height: 1.6;
+      }
+      .lte-docs :where(table) {
+        font-size: var(--bs-font-size-sm);
+      }
+      .lte-docs :where(th) {
+        font-weight: var(--bs-font-weight-semibold);
+        white-space: nowrap;
+        background-color: var(--bs-bg-1);
+      }
+    </style>
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <nav class="app-header navbar navbar-expand" aria-label="Top bar">
+        <!--begin::Container-->
+        <div class="container-fluid">
+          <!--begin::Start Navbar Links-->
+          <ul class="nav navbar-nav">
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-lte-toggle="sidebar"
+                aria-label="Toggle sidebar"
+              >
+                <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+              </button>
+            </li>
+
+            <li class="nav-item d-none md:d-flex">
+              <a href="../docs/introduction.html" class="nav-link">Documentation</a>
+            </li>
+            <li class="nav-item d-none md:d-flex">
+              <a href="../index.html" class="nav-link">Back to live preview</a>
+            </li>
+          </ul>
+          <!--end::Start Navbar Links-->
+
+          <!--begin::Navbar Search-->
+          <form
+            class="navbar-search d-none xl:d-block ms-4"
+            role="search"
+            aria-label="Site"
+            action="#"
+          >
+            <label for="navbar-search-input" class="visually-hidden">Search</label>
+            <input
+              type="search"
+              id="navbar-search-input"
+              name="q"
+              class="form-control"
+              placeholder="Search…"
+              autocomplete="off"
+            />
+            <button class="navbar-search-submit" type="submit" aria-label="Submit search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </button>
+          </form>
+          <!--end::Navbar Search-->
+
+          <!--begin::End Navbar Links-->
+          <ul class="nav navbar-nav ms-auto">
+            <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
+
+            <!--end::Search-->
+
+            <!--begin::Notifications Menu-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Notifications: 3 unread"
+              >
+                <i class="bi bi-bell" aria-hidden="true"></i>
+                <span class="navbar-badge badge theme-danger">3</span>
+              </button>
+              <div class="menu menu-xl">
+                <div class="menu-header fw-medium">Notifications</div>
+                <a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
+                    <i class="bi bi-bag-check"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>Order #4821 was paid</span>
+                    <span class="menu-item-description">Lena Fischer · $1,240.00</span>
+                  </span>
+                  <span class="menu-item-meta">3 min</span> </a
+                ><a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-primary" aria-hidden="true">
+                    <i class="bi bi-person-plus"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>8 new customers signed up</span>
+                    <span class="menu-item-description">Most came from the spring campaign</span>
+                  </span>
+                  <span class="menu-item-meta">1 h</span> </a
+                ><a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-warning" aria-hidden="true">
+                    <i class="bi bi-exclamation-triangle"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>Stock is low on 3 products</span>
+                    <span class="menu-item-description">Reorder before Friday</span>
+                  </span>
+                  <span class="menu-item-meta">5 h</span> </a
+                ><a href="#" class="menu-item">
+                  <span class="avatar avatar-sm avatar-subtle theme-secondary" aria-hidden="true">
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>The weekly report is ready</span>
+                    <span class="menu-item-description">Revenue is up 12.5% on last week</span>
+                  </span>
+                  <span class="menu-item-meta">2 d</span>
+                </a>
+                <hr class="menu-divider" />
+                <a href="#" class="menu-item menu-footer">See all notifications</a>
+              </div>
+            </li>
+            <!--end::Notifications Menu-->
+
+            <!--begin::Language Menu-->
+            <!-- Markup only: swapping the locale is the application's job. The docs
+           Recipes page shows how to wire this to a real locale switch. -->
+            <li class="nav-item d-none sm:d-flex">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Change language, current language English"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <div class="menu">
+                <a href="#" hreflang="en" lang="en" class="menu-item selected" aria-current="true">
+                  English
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="es" lang="es" class="menu-item">
+                  Español
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="fr" lang="fr" class="menu-item">
+                  Français
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="de" lang="de" class="menu-item">
+                  Deutsch
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="ar" lang="ar" class="menu-item">
+                  العربية
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                </a>
+              </div>
+            </li>
+            <!--end::Language Menu-->
+
+            <!--begin::Fullscreen Toggle-->
+            <li class="nav-item d-none sm:d-flex">
+              <button
+                type="button"
+                class="nav-link"
+                data-lte-toggle="fullscreen"
+                aria-label="Toggle fullscreen"
+              >
+                <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                <i
+                  data-lte-icon="minimize"
+                  class="bi bi-fullscreen-exit d-none"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </li>
+            <!--end::Fullscreen Toggle-->
+
+            <!--begin::Color Mode Toggle-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Toggle color scheme"
+              >
+                <i class="bi bi-sun" data-lte-theme-icon="light" aria-hidden="true"></i>
+                <i
+                  class="bi bi-moon-stars d-none"
+                  data-lte-theme-icon="dark"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  class="bi bi-circle-half d-none"
+                  data-lte-theme-icon="auto"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="menu" style="--bs-menu-min-width: 9rem">
+                <button
+                  type="button"
+                  class="menu-item"
+                  data-bs-theme-value="light"
+                  aria-pressed="false"
+                >
+                  <i class="bi menu-item-icon bi-sun" aria-hidden="true"></i>
+                  Light
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i></button
+                ><button
+                  type="button"
+                  class="menu-item"
+                  data-bs-theme-value="dark"
+                  aria-pressed="false"
+                >
+                  <i class="bi menu-item-icon bi-moon-stars" aria-hidden="true"></i>
+                  Dark
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i></button
+                ><button
+                  type="button"
+                  class="menu-item selected"
+                  data-bs-theme-value="auto"
+                  aria-pressed="true"
+                >
+                  <i class="bi menu-item-icon bi-circle-half" aria-hidden="true"></i>
+                  Auto
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                </button>
+              </div>
+            </li>
+            <!--end::Color Mode Toggle-->
+
+            <!--begin::User Menu-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link navbar-user"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Account menu for Alexander Pierce"
+              >
+                <span class="avatar avatar-sm">
+                  <img src="../assets/img/user2-160x160.jpg" class="avatar-img" alt="" />
+                </span>
+                <span class="d-none xl:d-inline">Alexander Pierce</span>
+                <i
+                  class="bi bi-chevron-down navbar-user-caret d-none xl:d-inline"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="menu menu-lg">
+                <div class="menu-profile">
+                  <span class="avatar">
+                    <img src="../assets/img/user2-160x160.jpg" class="avatar-img" alt="" />
+                  </span>
+                  <span class="menu-profile-content">
+                    <span class="menu-profile-name">Alexander Pierce</span>
+                    <span class="menu-profile-meta">alexander@example.com</span>
+                  </span>
+                </div>
+                <hr class="menu-divider" />
+                <a href="#" class="menu-item">
+                  <i class="bi bi-person menu-item-icon" aria-hidden="true"></i>
+                  Profile
+                </a>
+                <a href="#" class="menu-item">
+                  <i class="bi bi-gear menu-item-icon" aria-hidden="true"></i>
+                  Settings
+                </a>
+                <a href="#" class="menu-item">
+                  <i class="bi bi-credit-card menu-item-icon" aria-hidden="true"></i>
+                  Billing
+                  <span class="menu-item-meta">Pro plan</span>
+                </a>
+                <hr class="menu-divider" />
+                <!--
+            Sign out with a POST, never a GET link: in your app, wrap this
+            button in <form method="post" action="/logout"> with your CSRF
+            token. It is a plain button here because the static demo host
+            rejects POST requests.
+          -->
+                <button type="button" class="menu-item theme-danger">
+                  <i class="bi bi-box-arrow-right menu-item-icon" aria-hidden="true"></i>
+                  Sign out
+                </button>
+              </div>
+            </li>
+            <!--end::User Menu-->
+          </ul>
+          <!--end::End Navbar Links-->
+        </div>
+        <!--end::Container-->
+      </nav>
+      <!--end::Header-->
+      <!--begin::Sidebar (docs mode)-->
+      <aside class="app-sidebar">
+        <!--begin::Sidebar Brand-->
+        <div class="sidebar-brand">
+          <a href="../docs/introduction.html" class="brand-link">
+            <img src="../assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image" />
+            <span class="brand-text">
+              AdminLTE 5 <span class="fg-3 fw-normal">&middot; Docs</span>
+            </span>
+          </a>
+        </div>
+        <!--end::Sidebar Brand-->
+        <!--begin::Sidebar Search-->
+        <div class="sidebar-search" role="search" aria-label="Documentation menu">
+          <label for="sidebar-search-input" class="visually-hidden">Filter docs</label>
+          <input
+            type="search"
+            id="sidebar-search-input"
+            class="form-control form-control-sm"
+            placeholder="Filter docs…"
+            autocomplete="off"
+            data-lte-toggle="sidebar-search"
+            data-lte-target="#docs-navigation"
+          />
+          <p class="fs-xs fg-3 mt-3 mb-0" data-lte-search-empty role="status" hidden>
+            No matching pages.
+          </p>
+        </div>
+        <!--end::Sidebar Search-->
+        <!--begin::Sidebar Wrapper-->
+        <div class="sidebar-wrapper">
+          <nav aria-label="Documentation navigation">
+            <!--begin::Sidebar Menu-->
+            <ul
+              class="nav sidebar-menu flex-column"
+              data-lte-toggle="treeview"
+              data-accordion="false"
+              id="docs-navigation"
+            >
+              <li class="nav-header">Start here</li>
+
+              <li class="nav-item">
+                <a href="../docs/introduction.html" class="nav-link active" aria-current="page">
+                  <i class="nav-icon bi bi-download" aria-hidden="true"></i>
+                  <p>Installation</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="../docs/getting-started.html" class="nav-link">
+                  <i class="nav-icon bi bi-rocket-takeoff" aria-hidden="true"></i>
+                  <p>Getting Started</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="../docs/migration.html" class="nav-link">
+                  <i class="nav-icon bi bi-arrow-up-right-square" aria-hidden="true"></i>
+                  <p>Migration from v4</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Foundations</li>
+
+              <li class="nav-item">
+                <a href="../docs/layout.html" class="nav-link">
+                  <i class="nav-icon bi bi-grip-horizontal" aria-hidden="true"></i>
+                  <p>Layout</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="../docs/customization.html" class="nav-link">
+                  <i class="nav-icon bi bi-palette" aria-hidden="true"></i>
+                  <p>Customization</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="../docs/color-mode.html" class="nav-link">
+                  <i class="nav-icon bi bi-star-half" aria-hidden="true"></i>
+                  <p>Color Mode</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="../docs/rtl.html" class="nav-link">
+                  <i class="nav-icon bi bi-text-paragraph" aria-hidden="true"></i>
+                  <p>RTL Support</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Building</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-ui-checks-grid" aria-hidden="true"></i>
+                  <p>
+                    Components
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../docs/components/main-header.html" class="nav-link">
+                      <p>Main Header</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../docs/components/main-sidebar.html" class="nav-link">
+                      <p>Main Sidebar</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../docs/components/card.html" class="nav-link">
+                      <p>Card</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../docs/components/miscellaneous.html" class="nav-link">
+                      <p>Miscellaneous</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-filetype-js" aria-hidden="true"></i>
+                  <p>
+                    JavaScript Plugins
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../docs/javascript/plugins-overview.html" class="nav-link">
+                      <p>Overview</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../docs/javascript/layout.html" class="nav-link">
+                      <p>Layout</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../docs/javascript/pushmenu.html" class="nav-link">
+                      <p>PushMenu</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../docs/javascript/treeview.html" class="nav-link">
+                      <p>Treeview</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../docs/javascript/card-widget.html" class="nav-link">
+                      <p>Card Widget</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../docs/javascript/direct-chat.html" class="nav-link">
+                      <p>Direct Chat</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../docs/javascript/fullscreen.html" class="nav-link">
+                      <p>Fullscreen</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../docs/javascript/sidebar-search.html" class="nav-link">
+                      <p>Sidebar Search</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../docs/javascript/accessibility.html" class="nav-link">
+                      <p>Accessibility</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Shipping</li>
+
+              <li class="nav-item">
+                <a href="../docs/browser-support.html" class="nav-link">
+                  <i class="nav-icon bi bi-browser-chrome" aria-hidden="true"></i>
+                  <p>Browser Support</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Resources</li>
+
+              <li class="nav-item">
+                <a href="../docs/license.html" class="nav-link">
+                  <i class="nav-icon bi bi-patch-check" aria-hidden="true"></i>
+                  <p>License</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a
+                  href="https://github.com/ColorlibHQ/AdminLTE"
+                  class="nav-link"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i class="nav-icon bi bi-github" aria-hidden="true"></i>
+                  <p>
+                    GitHub
+
+                    <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+                  </p>
+                </a>
+              </li>
+            </ul>
+            <!--end::Sidebar Menu-->
+          </nav>
+        </div>
+        <!--end::Sidebar Wrapper-->
+        <!--begin::Sidebar Footer-->
+        <div class="sidebar-footer">
+          <a href="../index.html" class="btn-outline theme-secondary btn-sm w-100">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Back to live preview
+          </a>
+        </div>
+        <!--end::Sidebar Footer-->
+      </aside>
+      <!--end::Sidebar (docs mode)-->
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Docs</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Installation</a>
+                    </li>
+                  </ol>
+                </nav>
+                <h1 class="app-content-title">Installation</h1>
+              </div>
+            </div>
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="card">
+              <div class="card-body prose lte-docs">
+                <p>
+                  AdminLTE 5 is an admin dashboard template built on Bootstrap 6. It is one
+                  stylesheet, one ES module, and a set of HTML pages to copy from. The stylesheet
+                  already contains Bootstrap’s CSS, so there is nothing else to load before it.
+                </p>
+                <div class="callout theme-warning">
+                  <p>
+                    <strong>AdminLTE 5 is an alpha, built on an alpha.</strong> It is pinned to
+                    exactly <code>bootstrap@6.0.0-alpha.2</code>, and Bootstrap 6 is still changing.
+                    Class names, tokens and markup can change in any release before 5.0.0. Use it to
+                    try the new version and to plan a migration. For production, stay on AdminLTE 4.
+                  </p>
+                </div>
+                <h2 id="which-version">Which version</h2>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Version</th>
+                        <th>AdminLTE 5</th>
+                        <th>AdminLTE 4</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Bootstrap</td>
+                        <td>6.0.0-alpha.2, pinned exactly</td>
+                        <td>5.3</td>
+                      </tr>
+                      <tr>
+                        <td>Status</td>
+                        <td>Alpha</td>
+                        <td>Stable. Maintained for as long as Bootstrap 5 is.</td>
+                      </tr>
+                      <tr>
+                        <td>npm tag</td>
+                        <td><code>next</code></td>
+                        <td><code>latest</code></td>
+                      </tr>
+                      <tr>
+                        <td>Branch</td>
+                        <td><code>v5-dev</code></td>
+                        <td><code>master</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  Coming from 4.x? Read <a href="migration.html">Migration from v4</a> first. Most
+                  of the work is Bootstrap’s own move from 5 to 6.
+                </p>
+                <h2 id="cdn">CDN</h2>
+                <p>
+                  Nothing to install. Put the stylesheet in <code>&lt;head&gt;</code> and the two
+                  scripts before <code>&lt;/body&gt;</code>:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">link</span><span style="color:#9CDCFE"> rel</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;stylesheet&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/css/adminlte.min.css&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;module&quot;</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;module&quot;</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/js/adminlte.min.js&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <ul>
+                  <li>
+                    <code>adminlte.min.css</code> includes Bootstrap 6. Do not load
+                    <code>bootstrap.css</code> as well.
+                  </li>
+                  <li>
+                    Both scripts are ES modules, so <code>type=&quot;module&quot;</code> is
+                    required. Neither puts anything on <code>window</code>.
+                  </li>
+                  <li>
+                    AdminLTE’s script does not need Bootstrap’s. Load Bootstrap’s for its own
+                    components: menus, dialogs, drawers, tooltips, toasts.
+                  </li>
+                </ul>
+                <p>
+                  The demo pages also load
+                  <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> and the Source Sans
+                  3 font. Both are optional: any icon set works, and the font stack falls back to
+                  the system font.
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">link</span><span style="color:#9CDCFE"> rel</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;stylesheet&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">link</span><span style="color:#9CDCFE"> rel</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;stylesheet&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css&quot;</span><span style="color:#808080"> /&gt;</span></span></code></pre>
+                <p>
+                  <a href="getting-started.html">Getting Started</a> builds a complete page from
+                  these tags.
+                </p>
+                <h2 id="npm">npm</h2>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="bash"
+                ><code><span class="line"><span style="color:#DCDCAA">npm</span><span style="color:#CE9178"> install</span><span style="color:#CE9178"> admin-lte@next</span><span style="color:#CE9178"> bootstrap@6.0.0-alpha.2</span></span></code></pre>
+                <p>
+                  Bootstrap is a peer dependency, and the version has to match exactly. Bootstrap
+                  brings two peers of its own, <code>@floating-ui/dom</code> and
+                  <code>vanilla-calendar-pro</code>; npm 7 and later installs them for you.
+                </p>
+                <p>With a bundler:</p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="js"
+                ><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#CE9178"> &quot;admin-lte/dist/css/adminlte.css&quot;</span></span>
+<span class="line"><span style="color:#C586C0">import</span><span style="color:#CE9178"> &quot;bootstrap&quot;</span><span style="color:#6A9955"> // Bootstrap&#39;s components and its data-bs-* attributes</span></span>
+<span class="line"><span style="color:#C586C0">import</span><span style="color:#CE9178"> &quot;admin-lte&quot;</span><span style="color:#6A9955"> // AdminLTE&#39;s data-lte-* attributes</span></span></code></pre>
+                <p>Import a component by name when you want to drive it from your own code:</p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="js"
+                ><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> { </span><span style="color:#9CDCFE">PushMenu</span><span style="color:#D4D4D4"> } </span><span style="color:#C586C0">from</span><span style="color:#CE9178"> &quot;admin-lte&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9CDCFE">PushMenu</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">getOrCreateInstance</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelector</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.app-sidebar&quot;</span><span style="color:#D4D4D4">)).</span><span style="color:#DCDCAA">collapse</span><span style="color:#D4D4D4">()</span></span></code></pre>
+                <p>
+                  To build the CSS from Sass and change it on the way, see
+                  <a href="customization.html">Customization</a>.
+                </p>
+                <h2 id="what-is-in-the-package">What is in the package</h2>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Path</th>
+                        <th>What it is</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>dist/css/adminlte.css</code>, <code>adminlte.min.css</code></td>
+                        <td>Bootstrap 6 (a curated set of its parts) and AdminLTE, in one file.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>dist/css/adminlte-extras.css</code>,
+                          <code>adminlte-extras.min.css</code>
+                        </td>
+                        <td>
+                          Five Bootstrap components that are left out of the main file. See below.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>dist/js/adminlte.js</code>, <code>adminlte.min.js</code></td>
+                        <td>AdminLTE’s JavaScript, as an ES module.</td>
+                      </tr>
+                      <tr>
+                        <td><code>dist/js/types/</code></td>
+                        <td>TypeScript declarations.</td>
+                      </tr>
+                      <tr>
+                        <td><code>dist/assets/</code></td>
+                        <td>The images the demo pages use.</td>
+                      </tr>
+                      <tr>
+                        <td><code>src/scss/</code></td>
+                        <td>The Sass source, for your own build.</td>
+                      </tr>
+                      <tr>
+                        <td><code>src/ts/</code></td>
+                        <td>The TypeScript source.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  Every CSS and JavaScript file has a source map beside it. There is no separate RTL
+                  stylesheet and no UMD build: one stylesheet serves both directions (see
+                  <a href="rtl.html">RTL Support</a>), and the script is an ES module only.
+                </p>
+                <p>The demo pages are in the repository, not in the npm package.</p>
+                <h3 id="the-extras-stylesheet">The extras stylesheet</h3>
+                <p>
+                  <code>adminlte.css</code> leaves out five Bootstrap components that a dashboard
+                  seldom needs: the password strength meter, the one-time-code input, the date
+                  picker, the carousel and the stepper. They are in
+                  <code>adminlte-extras.css</code>. Load it after <code>adminlte.css</code> on the
+                  pages that use one of them:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">link</span><span style="color:#9CDCFE"> rel</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;stylesheet&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/css/adminlte.min.css&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">link</span><span style="color:#9CDCFE"> rel</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;stylesheet&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/css/adminlte-extras.min.css&quot;</span><span style="color:#808080"> /&gt;</span></span></code></pre>
+                <p>
+                  The JavaScript for these components is Bootstrap’s and is already in
+                  <code>bootstrap.bundle.min.js</code>.
+                </p>
+                <p>
+                  The <a href="../forms/advanced.html">Advanced Elements</a> and
+                  <a href="../forms/wizard.html">Wizard</a> demo pages show four of them at work.
+                </p>
+                <h2 id="build-from-source">Build from source</h2>
+                <p>
+                  You need Node.js 22.22.3 or later (or 24.16.0 or later, or 26.3.0 or later) and
+                  npm 10 or later.
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="bash"
+                ><code><span class="line"><span style="color:#DCDCAA">git</span><span style="color:#CE9178"> clone</span><span style="color:#CE9178"> https://github.com/ColorlibHQ/AdminLTE.git</span></span>
+<span class="line"><span style="color:#DCDCAA">cd</span><span style="color:#CE9178"> AdminLTE</span></span>
+<span class="line"><span style="color:#DCDCAA">git</span><span style="color:#CE9178"> switch</span><span style="color:#CE9178"> v5-dev</span></span>
+<span class="line"><span style="color:#DCDCAA">npm</span><span style="color:#CE9178"> ci</span></span>
+<span class="line"><span style="color:#DCDCAA">npm</span><span style="color:#CE9178"> run</span><span style="color:#CE9178"> build</span></span></code></pre>
+                <p>
+                  <code>npm run build</code> writes the CSS, the JavaScript and every demo and
+                  documentation page to <code>dist/</code>. While you work on the source,
+                  <code>npm start</code> watches the files and serves the pages at
+                  <code>http://localhost:3000</code>.
+                </p>
+                <h2 id="where-to-next">Where to next</h2>
+                <ul>
+                  <li>
+                    <a href="getting-started.html">Getting Started</a>: a working page in a few
+                    minutes.
+                  </li>
+                  <li>
+                    <a href="layout.html">Layout</a>: the shell and the classes that change it.
+                  </li>
+                  <li>
+                    <a href="javascript/plugins-overview.html">JavaScript plugins</a>: what each one
+                    does and how to drive it.
+                  </li>
+                  <li>
+                    <a href="browser-support.html">Browser Support</a>: the browsers Bootstrap 6
+                    needs.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      <!--begin::Footer-->
+      <footer class="app-footer">
+        <!--begin::To the end-->
+        <div class="float-end d-none sm:d-inline">Anything you want</div>
+        <!--end::To the end-->
+        <!--begin::Copyright-->
+        Copyright &copy; 2014-2026&nbsp;
+        <a href="https://adminlte.io">AdminLTE.io</a>. All rights reserved.
+        <!--end::Copyright-->
+      </footer>
+      <!--end::Footer-->
+    </div>
+    <!--end::App Wrapper-->
+    <!--begin::Script-->
+    <!--begin::Required Plugin(Bootstrap 6)-->
+    <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
+     wires up every data-bs-* attribute on its own; nothing is put on window. -->
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(Bootstrap 6)-->
+    <!--begin::Required Plugin(AdminLTE)-->
+    <!-- AdminLTE 5 is an ES module too. It needs no Bootstrap JavaScript, and its
+     data-lte-* attributes are wired up as soon as it loads. -->
+    <script type="module" src="../js/adminlte.js"></script>
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <!--email_on-->
+
+    <!--end::Script-->
+  </body>
+  <!--end::Body-->
+</html>
