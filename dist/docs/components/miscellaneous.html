@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>AdminLTE 5 | Miscellaneous</title>
+
+    <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
+    <script>
+      (() => {
+        'use strict';
+        const root = document.documentElement;
+
+        // Applications with their own theming opt out of AdminLTE's color mode
+        // entirely, here as well as in the bundle.
+        if (root.getAttribute('data-lte-color-mode') === 'off') {
+          return;
+        }
+
+        const STORAGE_KEY = 'lte-theme';
+        let stored = null;
+        try {
+          stored = localStorage.getItem(STORAGE_KEY);
+        } catch {
+          // localStorage may be unavailable (private mode, sandboxed iframe).
+        }
+        // Mirror the precedence in color-mode.ts: the visitor's stored choice
+        // wins, then a theme this page declared itself, then the OS preference.
+        const authored = root.getAttribute('data-bs-theme');
+        let resolved = 'light';
+        if (stored === 'dark' || stored === 'light') {
+          resolved = stored;
+        } else if (authored === 'dark' || authored === 'light') {
+          resolved = authored;
+        } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
+          resolved = 'dark';
+        }
+        root.setAttribute('data-bs-theme', resolved);
+        root.style.colorScheme = resolved;
+        // Flag values computed here, so the bundle does not mistake them for a
+        // theme the page declared and stop following the OS preference.
+        if (resolved !== authored) {
+          root.setAttribute('data-lte-theme-resolved', '');
+        }
+      })();
+    </script>
+    <!--end::Theme Init-->
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="AdminLTE 5 | Miscellaneous" />
+    <meta name="author" content="ColorlibHQ" />
+    <meta
+      name="description"
+      content="AdminLTE is a free Bootstrap 6 admin dashboard template, built with vanilla JS and designed with accessibility in mind."
+    />
+    <meta
+      name="keywords"
+      content="bootstrap 6, bootstrap, bootstrap 6 admin dashboard, bootstrap 6 dashboard, bootstrap 6 admin template, vanilla js admin template, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel"
+    />
+    <!--end::Primary Meta Tags-->
+
+    <!--begin::Accessibility Features-->
+    <!-- Skip links will be dynamically added by accessibility.js -->
+    <meta name="supported-color-schemes" content="light dark" />
+    <link rel="preload" href="../../css/adminlte.css" as="style" />
+    <!--end::Accessibility Features-->
+
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
+      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!--end::Fonts-->
+
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="../../css/adminlte.css" />
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <!--email_off-->
+
+    <style>
+      .lte-docs {
+        max-width: none;
+        padding: var(--bs-spacer-7);
+        margin-inline: 0;
+      }
+      .lte-docs > :where(p, ul, ol, dl, h2, h3, h4, blockquote, .callout) {
+        max-width: 48rem;
+      }
+      .lte-docs :where(h2, h3, h4):not([class]) {
+        font-weight: var(--bs-font-weight-semibold);
+        letter-spacing: -0.01em;
+      }
+      .lte-docs :where(h2):not([class]) {
+        font-size: 1.25rem;
+      }
+      .lte-docs :where(h3):not([class]) {
+        font-size: 1.0625rem;
+      }
+      .lte-docs :where(h4):not([class]) {
+        font-size: var(--bs-font-size-md);
+      }
+      .lte-docs :where(:not(pre) > code) {
+        color: var(--bs-fg-body);
+        background-color: var(--bs-bg-2);
+        border-radius: var(--bs-radius-3);
+        padding: 0.125em 0.375em;
+      }
+      .lte-docs :where(pre) {
+        padding: var(--bs-spacer-5);
+        font-size: var(--bs-font-size-sm);
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-radius: var(--bs-radius-5);
+        line-height: 1.6;
+      }
+      .lte-docs :where(table) {
+        font-size: var(--bs-font-size-sm);
+      }
+      .lte-docs :where(th) {
+        font-weight: var(--bs-font-weight-semibold);
+        white-space: nowrap;
+        background-color: var(--bs-bg-1);
+      }
+    </style>
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <nav class="app-header navbar navbar-expand" aria-label="Top bar">
+        <!--begin::Container-->
+        <div class="container-fluid">
+          <!--begin::Start Navbar Links-->
+          <ul class="nav navbar-nav">
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-lte-toggle="sidebar"
+                aria-label="Toggle sidebar"
+              >
+                <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+              </button>
+            </li>
+
+            <li class="nav-item d-none md:d-flex">
+              <a href="../../docs/introduction.html" class="nav-link">Documentation</a>
+            </li>
+            <li class="nav-item d-none md:d-flex">
+              <a href="../../index.html" class="nav-link">Back to live preview</a>
+            </li>
+          </ul>
+          <!--end::Start Navbar Links-->
+
+          <!--begin::Navbar Search-->
+          <form
+            class="navbar-search d-none xl:d-block ms-4"
+            role="search"
+            aria-label="Site"
+            action="#"
+          >
+            <label for="navbar-search-input" class="visually-hidden">Search</label>
+            <input
+              type="search"
+              id="navbar-search-input"
+              name="q"
+              class="form-control"
+              placeholder="Search…"
+              autocomplete="off"
+            />
+            <button class="navbar-search-submit" type="submit" aria-label="Submit search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </button>
+          </form>
+          <!--end::Navbar Search-->
+
+          <!--begin::End Navbar Links-->
+          <ul class="nav navbar-nav ms-auto">
+            <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
+
+            <!--end::Search-->
+
+            <!--begin::Notifications Menu-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Notifications: 3 unread"
+              >
+                <i class="bi bi-bell" aria-hidden="true"></i>
+                <span class="navbar-badge badge theme-danger">3</span>
+              </button>
+              <div class="menu menu-xl">
+                <div class="menu-header fw-medium">Notifications</div>
+                <a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
+                    <i class="bi bi-bag-check"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>Order #4821 was paid</span>
+                    <span class="menu-item-description">Lena Fischer · $1,240.00</span>
+                  </span>
+                  <span class="menu-item-meta">3 min</span> </a
+                ><a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-primary" aria-hidden="true">
+                    <i class="bi bi-person-plus"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>8 new customers signed up</span>
+                    <span class="menu-item-description">Most came from the spring campaign</span>
+                  </span>
+                  <span class="menu-item-meta">1 h</span> </a
+                ><a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-warning" aria-hidden="true">
+                    <i class="bi bi-exclamation-triangle"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>Stock is low on 3 products</span>
+                    <span class="menu-item-description">Reorder before Friday</span>
+                  </span>
+                  <span class="menu-item-meta">5 h</span> </a
+                ><a href="#" class="menu-item">
+                  <span class="avatar avatar-sm avatar-subtle theme-secondary" aria-hidden="true">
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>The weekly report is ready</span>
+                    <span class="menu-item-description">Revenue is up 12.5% on last week</span>
+                  </span>
+                  <span class="menu-item-meta">2 d</span>
+                </a>
+                <hr class="menu-divider" />
+                <a href="#" class="menu-item menu-footer">See all notifications</a>
+              </div>
+            </li>
+            <!--end::Notifications Menu-->
+
+            <!--begin::Language Menu-->
+            <!-- Markup only: swapping the locale is the application's job. The docs
+           Recipes page shows how to wire this to a real locale switch. -->
+            <li class="nav-item d-none sm:d-flex">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Change language, current language English"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <div class="menu">
+                <a href="#" hreflang="en" lang="en" class="menu-item selected" aria-current="true">
+                  English
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="es" lang="es" class="menu-item">
+                  Español
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="fr" lang="fr" class="menu-item">
+                  Français
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="de" lang="de" class="menu-item">
+                  Deutsch
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="ar" lang="ar" class="menu-item">
+                  العربية
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                </a>
+              </div>
+            </li>
+            <!--end::Language Menu-->
+
+            <!--begin::Fullscreen Toggle-->
+            <li class="nav-item d-none sm:d-flex">
+              <button
+                type="button"
+                class="nav-link"
+                data-lte-toggle="fullscreen"
+                aria-label="Toggle fullscreen"
+              >
+                <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                <i
+                  data-lte-icon="minimize"
+                  class="bi bi-fullscreen-exit d-none"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </li>
+            <!--end::Fullscreen Toggle-->
+
+            <!--begin::Color Mode Toggle-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Toggle color scheme"
+              >
+                <i class="bi bi-sun" data-lte-theme-icon="light" aria-hidden="true"></i>
+                <i
+                  class="bi bi-moon-stars d-none"
+                  data-lte-theme-icon="dark"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  class="bi bi-circle-half d-none"
+                  data-lte-theme-icon="auto"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="menu" style="--bs-menu-min-width: 9rem">
+                <button
+                  type="button"
+                  class="menu-item"
+                  data-bs-theme-value="light"
+                  aria-pressed="false"
+                >
+                  <i class="bi menu-item-icon bi-sun" aria-hidden="true"></i>
+                  Light
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i></button
+                ><button
+                  type="button"
+                  class="menu-item"
+                  data-bs-theme-value="dark"
+                  aria-pressed="false"
+                >
+                  <i class="bi menu-item-icon bi-moon-stars" aria-hidden="true"></i>
+                  Dark
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i></button
+                ><button
+                  type="button"
+                  class="menu-item selected"
+                  data-bs-theme-value="auto"
+                  aria-pressed="true"
+                >
+                  <i class="bi menu-item-icon bi-circle-half" aria-hidden="true"></i>
+                  Auto
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                </button>
+              </div>
+            </li>
+            <!--end::Color Mode Toggle-->
+
+            <!--begin::User Menu-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link navbar-user"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Account menu for Alexander Pierce"
+              >
+                <span class="avatar avatar-sm">
+                  <img src="../../assets/img/user2-160x160.jpg" class="avatar-img" alt="" />
+                </span>
+                <span class="d-none xl:d-inline">Alexander Pierce</span>
+                <i
+                  class="bi bi-chevron-down navbar-user-caret d-none xl:d-inline"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="menu menu-lg">
+                <div class="menu-profile">
+                  <span class="avatar">
+                    <img src="../../assets/img/user2-160x160.jpg" class="avatar-img" alt="" />
+                  </span>
+                  <span class="menu-profile-content">
+                    <span class="menu-profile-name">Alexander Pierce</span>
+                    <span class="menu-profile-meta">alexander@example.com</span>
+                  </span>
+                </div>
+                <hr class="menu-divider" />
+                <a href="#" class="menu-item">
+                  <i class="bi bi-person menu-item-icon" aria-hidden="true"></i>
+                  Profile
+                </a>
+                <a href="#" class="menu-item">
+                  <i class="bi bi-gear menu-item-icon" aria-hidden="true"></i>
+                  Settings
+                </a>
+                <a href="#" class="menu-item">
+                  <i class="bi bi-credit-card menu-item-icon" aria-hidden="true"></i>
+                  Billing
+                  <span class="menu-item-meta">Pro plan</span>
+                </a>
+                <hr class="menu-divider" />
+                <!--
+            Sign out with a POST, never a GET link: in your app, wrap this
+            button in <form method="post" action="/logout"> with your CSRF
+            token. It is a plain button here because the static demo host
+            rejects POST requests.
+          -->
+                <button type="button" class="menu-item theme-danger">
+                  <i class="bi bi-box-arrow-right menu-item-icon" aria-hidden="true"></i>
+                  Sign out
+                </button>
+              </div>
+            </li>
+            <!--end::User Menu-->
+          </ul>
+          <!--end::End Navbar Links-->
+        </div>
+        <!--end::Container-->
+      </nav>
+      <!--end::Header-->
+      <!--begin::Sidebar (docs mode)-->
+      <aside class="app-sidebar">
+        <!--begin::Sidebar Brand-->
+        <div class="sidebar-brand">
+          <a href="../../docs/introduction.html" class="brand-link">
+            <img src="../../assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image" />
+            <span class="brand-text">
+              AdminLTE 5 <span class="fg-3 fw-normal">&middot; Docs</span>
+            </span>
+          </a>
+        </div>
+        <!--end::Sidebar Brand-->
+        <!--begin::Sidebar Search-->
+        <div class="sidebar-search" role="search" aria-label="Documentation menu">
+          <label for="sidebar-search-input" class="visually-hidden">Filter docs</label>
+          <input
+            type="search"
+            id="sidebar-search-input"
+            class="form-control form-control-sm"
+            placeholder="Filter docs…"
+            autocomplete="off"
+            data-lte-toggle="sidebar-search"
+            data-lte-target="#docs-navigation"
+          />
+          <p class="fs-xs fg-3 mt-3 mb-0" data-lte-search-empty role="status" hidden>
+            No matching pages.
+          </p>
+        </div>
+        <!--end::Sidebar Search-->
+        <!--begin::Sidebar Wrapper-->
+        <div class="sidebar-wrapper">
+          <nav aria-label="Documentation navigation">
+            <!--begin::Sidebar Menu-->
+            <ul
+              class="nav sidebar-menu flex-column"
+              data-lte-toggle="treeview"
+              data-accordion="false"
+              id="docs-navigation"
+            >
+              <li class="nav-header">Start here</li>
+
+              <li class="nav-item">
+                <a href="../../docs/introduction.html" class="nav-link">
+                  <i class="nav-icon bi bi-download" aria-hidden="true"></i>
+                  <p>Installation</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="../../docs/getting-started.html" class="nav-link">
+                  <i class="nav-icon bi bi-rocket-takeoff" aria-hidden="true"></i>
+                  <p>Getting Started</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="../../docs/migration.html" class="nav-link">
+                  <i class="nav-icon bi bi-arrow-up-right-square" aria-hidden="true"></i>
+                  <p>Migration from v4</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Foundations</li>
+
+              <li class="nav-item">
+                <a href="../../docs/layout.html" class="nav-link">
+                  <i class="nav-icon bi bi-grip-horizontal" aria-hidden="true"></i>
+                  <p>Layout</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="../../docs/customization.html" class="nav-link">
+                  <i class="nav-icon bi bi-palette" aria-hidden="true"></i>
+                  <p>Customization</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="../../docs/color-mode.html" class="nav-link">
+                  <i class="nav-icon bi bi-star-half" aria-hidden="true"></i>
+                  <p>Color Mode</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="../../docs/rtl.html" class="nav-link">
+                  <i class="nav-icon bi bi-text-paragraph" aria-hidden="true"></i>
+                  <p>RTL Support</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Building</li>
+
+              <li class="nav-item menu-open">
+                <a href="#" class="nav-link active">
+                  <i class="nav-icon bi bi-ui-checks-grid" aria-hidden="true"></i>
+                  <p>
+                    Components
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../../docs/components/main-header.html" class="nav-link">
+                      <p>Main Header</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../../docs/components/main-sidebar.html" class="nav-link">
+                      <p>Main Sidebar</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../../docs/components/card.html" class="nav-link">
+                      <p>Card</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a
+                      href="../../docs/components/miscellaneous.html"
+                      class="nav-link active"
+                      aria-current="page"
+                    >
+                      <p>Miscellaneous</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-filetype-js" aria-hidden="true"></i>
+                  <p>
+                    JavaScript Plugins
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/plugins-overview.html" class="nav-link">
+                      <p>Overview</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/layout.html" class="nav-link">
+                      <p>Layout</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/pushmenu.html" class="nav-link">
+                      <p>PushMenu</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/treeview.html" class="nav-link">
+                      <p>Treeview</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/card-widget.html" class="nav-link">
+                      <p>Card Widget</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/direct-chat.html" class="nav-link">
+                      <p>Direct Chat</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/fullscreen.html" class="nav-link">
+                      <p>Fullscreen</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/sidebar-search.html" class="nav-link">
+                      <p>Sidebar Search</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/accessibility.html" class="nav-link">
+                      <p>Accessibility</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Shipping</li>
+
+              <li class="nav-item">
+                <a href="../../docs/browser-support.html" class="nav-link">
+                  <i class="nav-icon bi bi-browser-chrome" aria-hidden="true"></i>
+                  <p>Browser Support</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Resources</li>
+
+              <li class="nav-item">
+                <a href="../../docs/license.html" class="nav-link">
+                  <i class="nav-icon bi bi-patch-check" aria-hidden="true"></i>
+                  <p>License</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a
+                  href="https://github.com/ColorlibHQ/AdminLTE"
+                  class="nav-link"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i class="nav-icon bi bi-github" aria-hidden="true"></i>
+                  <p>
+                    GitHub
+
+                    <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+                  </p>
+                </a>
+              </li>
+            </ul>
+            <!--end::Sidebar Menu-->
+          </nav>
+        </div>
+        <!--end::Sidebar Wrapper-->
+        <!--begin::Sidebar Footer-->
+        <div class="sidebar-footer">
+          <a href="../../index.html" class="btn-outline theme-secondary btn-sm w-100">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Back to live preview
+          </a>
+        </div>
+        <!--end::Sidebar Footer-->
+      </aside>
+      <!--end::Sidebar (docs mode)-->
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Docs</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Components</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Miscellaneous</a>
+                    </li>
+                  </ol>
+                </nav>
+                <h1 class="app-content-title">Miscellaneous</h1>
+              </div>
+            </div>
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="card">
+              <div class="card-body prose lte-docs">
+                <p>
+                  The smaller parts AdminLTE adds to Bootstrap 6: figures, notes, feeds and a few
+                  helpers. All of them are in <code>adminlte.css</code>. Each takes its colour from
+                  one of Bootstrap’s theme classes (<code>theme-primary</code>,
+                  <code>theme-success</code>, <code>theme-danger</code> and the rest) on the element
+                  itself, and is neutral without one.
+                </p>
+                <h2 id="small-box">Small box</h2>
+                <p>One figure and what it measures.</p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box theme-success&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;inner&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">p</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box-label&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">New orders</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box-value&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">150</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box-icon&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;bi bi-bag&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;orders.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box-footer&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#D4D4D4">    More info</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;bi bi-arrow-right&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Class</th>
+                        <th>Role</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>.small-box</code></td>
+                        <td>The box. The theme class colours the icon and nothing else.</td>
+                      </tr>
+                      <tr>
+                        <td><code>.small-box-solid</code></td>
+                        <td>
+                          Add it to fill the whole box with the theme colour. Without a theme class
+                          it is primary.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>.inner</code></td>
+                        <td>The label, the figure and an optional line under them.</td>
+                      </tr>
+                      <tr>
+                        <td><code>.small-box-label</code>, <code>.small-box-value</code></td>
+                        <td>
+                          What is measured, and the figure. A <code>&lt;sup&gt;</code> in the value
+                          is set small, for a unit.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>.small-box-meta</code></td>
+                        <td>A line under the figure, for a change against the last period.</td>
+                      </tr>
+                      <tr>
+                        <td><code>.small-box-icon</code></td>
+                        <td>The icon, in the top corner.</td>
+                      </tr>
+                      <tr>
+                        <td><code>.small-box-footer</code></td>
+                        <td>An optional link along the bottom.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  A box fills the height of its column, so the boxes in a row end level. It also
+                  watches its own width: under 14rem the figure and the icon step down a size. See
+                  the <a href="../../widgets/small-box.html">small box demo</a>.
+                </p>
+                <h2 id="info-box">Info box</h2>
+                <p>An icon beside a label and a figure, with an optional progress line.</p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;info-box theme-info&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;info-box-icon&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;bi bi-download&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;info-box-content&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;info-box-text&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Downloads</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;info-box-number&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">114,381</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;progress&quot;</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;progressbar&quot;</span><span style="color:#9CDCFE"> aria-label</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Downloads&quot;</span><span style="color:#9CDCFE"> aria-valuenow</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;70&quot;</span><span style="color:#9CDCFE"> aria-valuemin</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;0&quot;</span><span style="color:#9CDCFE"> aria-valuemax</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;100&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;progress-bar&quot;</span><span style="color:#9CDCFE"> style</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;width: 70%&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;progress-description&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">70% of the monthly goal</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>
+                  The theme class tints the icon and the bar. Add <code>.info-box-solid</code> to
+                  fill the whole box. The <code>.progress</code> and
+                  <code>.progress-description</code> are optional. See the
+                  <a href="../../widgets/info-box.html">info box demo</a>.
+                </p>
+                <h2 id="trend-and-status-dot">Trend and status dot</h2>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;trend theme-success&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;bi bi-arrow-up-short&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;visually-hidden&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Up</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#D4D4D4">  12.5%</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;status-dot theme-success&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4"> Online</span></span></code></pre>
+                <ul>
+                  <li>
+                    <code>.trend</code> is a figure with an arrow, in the theme colour. The arrow is
+                    decoration, so say the direction in hidden text.
+                  </li>
+                  <li>
+                    <code>.status-dot</code> is a small dot of the theme colour, for a status or a
+                    chart legend. It carries no meaning on its own: put the word beside it.
+                  </li>
+                </ul>
+                <h2 id="callout">Callout</h2>
+                <p>
+                  A note set apart from the text around it. An alert reports something that just
+                  happened; a callout is part of the page.
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;callout theme-warning&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">h2</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;callout-title&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Check the address</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">h2</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Orders placed after 14:00 ship the next working day. </span><span style="color:#808080">&lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;callout-link&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Shipping times</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>
+                  <code>.callout-title</code> is the heading and <code>.callout-link</code> a link
+                  that keeps the callout’s own text colour. Set
+                  <code>--lte-callout-accent-width</code> or
+                  <code>--lte-callout-padding-x</code> and <code>-y</code> on a callout to resize
+                  it.
+                </p>
+                <h2 id="progress">Progress</h2>
+                <p>
+                  Bootstrap supplies the bar. AdminLTE adds three thinner sizes and a labelled row.
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;progress-group&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;progress-group-header&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Direct</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;progress-group-value&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">$18,350</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;progress progress-xs&quot;</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;progressbar&quot;</span><span style="color:#9CDCFE"> aria-label</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Direct&quot;</span><span style="color:#9CDCFE"> aria-valuenow</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;62&quot;</span><span style="color:#9CDCFE"> aria-valuemin</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;0&quot;</span><span style="color:#9CDCFE"> aria-valuemax</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;100&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;progress-bar&quot;</span><span style="color:#9CDCFE"> style</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;width: 62%&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Class</th>
+                        <th>Height</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>.progress-sm</code></td>
+                        <td>0.625rem</td>
+                      </tr>
+                      <tr>
+                        <td><code>.progress-xs</code></td>
+                        <td>0.375rem</td>
+                      </tr>
+                      <tr>
+                        <td><code>.progress-xxs</code></td>
+                        <td>0.1875rem</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  Stack several <code>.progress-group</code> for a list of meters whose bars line
+                  up.
+                </p>
+                <h2 id="timeline">Timeline</h2>
+                <p>Events in order down a rail.</p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;timeline&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;time-label&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">10 Feb 2026</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;timeline-icon theme-primary&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;bi bi-envelope&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;timeline-item&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;time&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">12:05</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">h3</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;timeline-header&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Support Team</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4"> sent you an email</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">h3</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;timeline-body&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;timeline-footer&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <ul>
+                  <li>
+                    Each direct child of <code>.timeline</code> is one entry: a marker on the rail
+                    and the item beside it.
+                  </li>
+                  <li>A <code>.time-label</code> between entries starts a new day.</li>
+                  <li>The marker takes its colour from a theme class.</li>
+                  <li>
+                    Inside a card, or on any surface that is the body colour, add
+                    <code>.timeline-inverse</code> to the timeline.
+                  </li>
+                </ul>
+                <p>See the <a href="../../UI/timeline.html">timeline demo</a>.</p>
+                <h2 id="ribbon">Ribbon</h2>
+                <p>A diagonal band across the top corner of its nearest positioned ancestor.</p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;ribbon-wrapper&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;ribbon theme-primary&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">New</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card-body&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <ul>
+                  <li>
+                    A card is positioned already. On anything else, add
+                    <code>.position-relative</code> to the parent.
+                  </li>
+                  <li>
+                    The band is clipped to the corner, so keep the label to a few characters, or use
+                    a larger wrapper: <code>.ribbon-lg</code> (7rem) or
+                    <code>.ribbon-xl</code> (9rem). The default is 4.5rem.
+                  </li>
+                  <li>The ribbon can hold a link.</li>
+                </ul>
+                <p>See the <a href="../../UI/ribbons.html">ribbons demo</a>.</p>
+                <h2 id="direct-chat">Direct chat</h2>
+                <p>A conversation inside a card.</p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card direct-chat&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card-header&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">h2</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card-title&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Direct chat</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">h2</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card-tools&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;button&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;btn-icon btn-sm btn-tool&quot;</span><span style="color:#9CDCFE"> data-lte-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;chat-pane&quot;</span><span style="color:#9CDCFE"> aria-label</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Show or hide contacts&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;bi bi-people&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;/</span><span style="color:#569CD6">button</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card-body&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-messages&quot;</span><span style="color:#9CDCFE"> tabindex</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;0&quot;</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;log&quot;</span><span style="color:#9CDCFE"> aria-label</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Messages&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-msg&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-infos&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">          &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-name&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Alexander Pierce</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">          &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-timestamp&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">2:00 pm</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">img</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-img&quot;</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;user1.jpg&quot;</span><span style="color:#9CDCFE"> alt</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-text&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Is the report ready?</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-msg end&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-infos&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">          &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-name&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Sarah Bullock</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">          &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-timestamp&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">2:05 pm</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">img</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-img&quot;</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;user3.jpg&quot;</span><span style="color:#9CDCFE"> alt</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-text&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">I&#39;ll send it within the hour.</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;direct-chat-contacts&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">ul</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;contacts-list&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">          &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">img</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;contacts-list-img&quot;</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;user1.jpg&quot;</span><span style="color:#9CDCFE"> alt</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;contacts-list-info&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">              &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;contacts-list-name&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#D4D4D4">                Count Dracula</span></span>
+<span class="line"><span style="color:#808080">                &lt;</span><span style="color:#569CD6">small</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;contacts-list-date&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">28 Feb</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">small</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">              &lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">              &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;contacts-list-msg&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">How have you been?</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">            &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">          &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;/</span><span style="color:#569CD6">ul</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card-footer&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <ul>
+                  <li>
+                    A message is at the start; add <code>.end</code> for your own, which are set at
+                    the end in the primary colour.
+                  </li>
+                  <li>
+                    For own messages in another colour, put a theme class on
+                    <code>.direct-chat-messages</code>.
+                  </li>
+                  <li>
+                    The message list scrolls, so give it <code>tabindex=&quot;0&quot;</code> and a
+                    label, as above, to make it reachable by keyboard.
+                  </li>
+                  <li>
+                    The contacts pane slides over the messages. The button that opens it is wired up
+                    by <a href="../javascript/direct-chat.html">Direct Chat</a>.
+                  </li>
+                  <li>
+                    The list is 18rem tall. Set <code>--lte-direct-chat-height</code> on the card to
+                    change it.
+                  </li>
+                </ul>
+                <h2 id="people-and-posts">People and posts</h2>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;user-block&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">img</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;user1.jpg&quot;</span><span style="color:#9CDCFE"> alt</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;username&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Jonathan Burke Jr.</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;description&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Shared publicly · 7:30 PM today</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Class</th>
+                        <th>Use</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>.user-block</code></td>
+                        <td>
+                          An avatar beside a name and a line under it, from flat markup. Add a
+                          <code>.comment</code> after <code>.description</code> for text under them.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>.user-block-sm</code></td>
+                        <td>A smaller avatar and name, for comments.</td>
+                      </tr>
+                      <tr>
+                        <td><code>.post</code></td>
+                        <td>One entry in a feed. A line is drawn between entries.</td>
+                      </tr>
+                      <tr>
+                        <td><code>.description-block</code></td>
+                        <td>
+                          A figure (<code>.description-header</code>) over its label
+                          (<code>.description-text</code>), centred. Usually repeated across the
+                          columns of a card footer.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>.widget-user</code></td>
+                        <td>
+                          With <code>.card</code>: a profile card with a banner
+                          (<code>.widget-user-header</code>, which takes a theme class or a
+                          background image) and the avatar (<code>.widget-user-image</code>) across
+                          the seam under it.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>.widget-user-2</code></td>
+                        <td>The same, with the avatar inside the banner beside the name.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  The <a href="../../widgets/social.html">social widgets demo</a> has the full
+                  markup of each.
+                </p>
+                <h2 id="tables">Tables</h2>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;table-responsive&quot;</span><span style="color:#9CDCFE"> style</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;max-height: 20rem;&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">table</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;table table-head-fixed&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">table</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>
+                  <code>.table-head-fixed</code> keeps the header row in view while a tall table
+                  scrolls inside its container. For a table in a card, see
+                  <a href="card.html">Card</a>.
+                </p>
+                <h2 id="images">Images</h2>
+                <p>
+                  <code>.img-size-32</code>, <code>.img-size-50</code> and
+                  <code>.img-size-64</code> set an image to that width in pixels.
+                </p>
+                <h2 id="sign-in-pages">Sign-in pages</h2>
+                <p>
+                  A page with one centred column: a logo, then a card with the form. It does not use
+                  the app shell.
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">body</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;login-page&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">main</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;login-box&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">h1</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;login-logo&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;/&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">b</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Admin</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">b</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">LTE</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">h1</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card-body login-card-body&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">p</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;login-box-msg&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Sign in to start your session</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">form</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">form</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">main</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">body</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>
+                  <code>register-page</code>, <code>register-box</code>, <code>register-logo</code>,
+                  <code>register-card-body</code> and <code>register-box-msg</code> are the same
+                  styles under names for a registration page. The lock screen has its own parts; see
+                  the <a href="../../examples/lockscreen.html">lock screen demo</a>, and the
+                  <a href="../../examples/login.html">sign-in demo</a> for a complete form.
+                </p>
+                <p>
+                  The column is 25rem wide. Set <code>--lte-auth-width</code> on
+                  <code>&lt;body&gt;</code> to change it.
+                </p>
+                <h2 id="changing-a-part">Changing a part</h2>
+                <p>
+                  Each part declares its own custom properties on its root element:
+                  <code>--lte-small-box-*</code> on <code>.small-box</code>,
+                  <code>--lte-info-box-*</code> on <code>.info-box</code>,
+                  <code>--lte-callout-*</code>, <code>--lte-timeline-*</code>,
+                  <code>--lte-ribbon-*</code> (on <code>.ribbon-wrapper</code>),
+                  <code>--lte-direct-chat-*</code>, and <code>--lte-auth-*</code> on the page’s
+                  <code>&lt;body&gt;</code>. Set one on the element, or on a class of your own, to
+                  change it there:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="css"
+                ><code><span class="line"><span style="color:#D7BA7D">.small-box</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#9CDCFE">  --lte-small-box-border-radius</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-radius-5</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">  --lte-small-box-value-font-size</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-font-size-xl</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#D4D4D4">}</span></span></code></pre>
+                <p>
+                  The full list for a part is the map at the top of its file in
+                  <code>src/scss/</code>. <a href="../customization.html">Customization</a> covers
+                  setting them from Sass.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      <!--begin::Footer-->
+      <footer class="app-footer">
+        <!--begin::To the end-->
+        <div class="float-end d-none sm:d-inline">Anything you want</div>
+        <!--end::To the end-->
+        <!--begin::Copyright-->
+        Copyright &copy; 2014-2026&nbsp;
+        <a href="https://adminlte.io">AdminLTE.io</a>. All rights reserved.
+        <!--end::Copyright-->
+      </footer>
+      <!--end::Footer-->
+    </div>
+    <!--end::App Wrapper-->
+    <!--begin::Script-->
+    <!--begin::Required Plugin(Bootstrap 6)-->
+    <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
+     wires up every data-bs-* attribute on its own; nothing is put on window. -->
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(Bootstrap 6)-->
+    <!--begin::Required Plugin(AdminLTE)-->
+    <!-- AdminLTE 5 is an ES module too. It needs no Bootstrap JavaScript, and its
+     data-lte-* attributes are wired up as soon as it loads. -->
+    <script type="module" src="../../js/adminlte.js"></script>
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <!--email_on-->
+
+    <!--end::Script-->
+  </body>
+  <!--end::Body-->
+</html>
