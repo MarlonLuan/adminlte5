@@ -1,0 +1,25 @@
+{
+  "name": "adminlte5",
+  "version": "0.0.0",
+  "description": "Admin LTE v5",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MarlonLuan/adminlte5.git"
+  },
+  "keywords": [
+    "admin",
+    "adminlte",
+    "adminlte5",
+    "bs6",
+    "bootstrap",
+    "bootstrap6",
+    "lte",
+    "v5"
+  ],
+  "author": "MarlonLuan",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/MarlonLuan/adminlte5/issues"
+  },
+  "homepage": "https://github.com/MarlonLuan/adminlte5#readme"
+}
