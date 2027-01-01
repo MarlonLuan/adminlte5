@@ -30,7 +30,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -45,6 +45,45 @@
       })();
     </script>
     <!--end::Theme Init-->
+
+    <!--begin::Customizer Init (demo only: applies the choices made in the Customize drawer before the page paints)-->
+    <script>
+      (() => {
+        'use strict';
+        let settings = null;
+        try {
+          settings = JSON.parse(localStorage.getItem('lte-customizer'));
+        } catch {
+          // localStorage may be unavailable, or hold something else.
+        }
+        if (!settings || typeof settings !== 'object') {
+          return;
+        }
+        const root = document.documentElement;
+        const options = {
+          'data-lte-primary': [
+            settings.primary,
+            ['indigo', 'violet', 'purple', 'pink', 'orange', 'teal', 'neutral'],
+          ],
+          'data-lte-radius': [settings.radius, ['0', 'sm', 'lg']],
+          'data-lte-sidebar-theme': [settings.sidebar, ['dark']],
+        };
+        for (const [attribute, [value, allowed]] of Object.entries(options)) {
+          if (allowed.includes(value)) {
+            root.setAttribute(attribute, value);
+          }
+        }
+        if (settings.density === 'compact') {
+          root.classList.add('compact-mode');
+        }
+        // A page written in one direction keeps it.
+        if (settings.dir === 'rtl' && !root.hasAttribute('dir')) {
+          root.setAttribute('dir', 'rtl');
+          root.setAttribute('data-lte-dir-resolved', '');
+        }
+      })();
+    </script>
+    <!--end::Customizer Init-->
 
     <!--begin::Accessibility Meta Tags-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
@@ -75,8 +114,8 @@
     <!--begin::Fonts-->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
-      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@6.0.1/index.css"
+      integrity="sha256-5wDlB+4iJhFW1bMEuMRi/7ZR6QyNjtjphGlPi1ISs4g="
       crossorigin="anonymous"
       media="print"
       onload="this.media = 'all'"
@@ -94,6 +133,12 @@
     <!--begin::Required Plugin(AdminLTE)-->
     <link rel="stylesheet" href="../css/adminlte.css" />
     <!--end::Required Plugin(AdminLTE)-->
+
+    <!--begin::Optional Plugin(AdminLTE colors)-->
+    <!-- More theme colors (theme-teal, theme-violet…) and data-lte-primary. The
+     demo loads it for the Customize drawer; leave it out if you use neither. -->
+    <link rel="stylesheet" href="../css/adminlte-colors.css" />
+    <!--end::Optional Plugin(AdminLTE colors)-->
   </head>
   <!--end::Head-->
   <!--
@@ -340,7 +385,7 @@
         <div class="float-end d-none sm:d-inline">Anything you want</div>
         <!--end::To the end-->
         <!--begin::Copyright-->
-        Copyright &copy; 2014-2026&nbsp;
+        Copyright &copy; 2014-2027&nbsp;
         <a href="https://adminlte.io">AdminLTE.io</a>. All rights reserved.
         <!--end::Copyright-->
       </footer>
